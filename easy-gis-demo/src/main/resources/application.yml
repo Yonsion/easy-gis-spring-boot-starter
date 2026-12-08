@@ -1,0 +1,79 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: easy-gis-demo
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: method
+
+easy-gis:
+  temp-dir: ${java.io.tmpdir}/easy-gis-demo
+  temp-cleanup:
+    enabled: true
+    max-age: 2h
+    interval: 30m
+  crs:
+    force-xy: true
+    lenient: true
+    default-source-srid: 4490
+  read:
+    default-batch-size: 500
+    error-strategy: FAIL_FAST
+    max-error-collect: 1000
+    default-charset: UTF-8
+  write:
+    error-strategy: FAIL_FAST
+    max-error-collect: 1000
+    default-charset: UTF-8
+    shp-field-name-strategy: AUTO_TRUNCATE_DEDUP
+    mdb-experimental-write-enabled: true
+  gdal:
+    ogrinfo-path: ogrinfo
+    ogr2ogr-path: ogr2ogr
+    command-timeout: 10m
+
+  # 第 3 级静态 YAML 全局映射配置示例（当未传运行时 MappingTemplate 时可按图层名生效）
+  mappings:
+    STATIC_PARCEL:
+      layer-name: STATIC_PARCEL
+      geometry-field: geom
+      default-source-srid: 4490
+      charset: UTF-8
+      fields:
+        - gis-field: BSM
+          java-property: code
+        - gis-field: DLMC
+          java-property: title
+        - gis-field: DLBM
+          java-property: category
+          dictionary:
+            "1": "农用地"
+            "2": "建设用地"
+            "3": "未利用地"
+        - gis-field: TBMJ
+          java-property: area
+
+  # 安全防线默认全关闭，生产环境可按需逐项开启：
+  security:
+    url-ssrf-enabled: false
+    file-policy-enabled: false
+    zip-guard-enabled: false
+    disk-quota-enabled: false
+    # 开启示例：
+    # file-policy-enabled: true
+    # max-file-size-bytes: 104857600
+    # allowed-extensions: [shp, zip, gpkg, geojson, json, mdb]
+    # zip-guard-enabled: true
+    # max-zip-entry-count: 500
+    # max-uncompressed-size-bytes: 536870912
+    # disk-quota-enabled: true
+    # max-temp-dir-bytes: 2147483648

@@ -1,0 +1,2 @@
+com.yonsion.easygis.autoconfigure.EasyGisAutoConfiguration
+com.yonsion.easygis.autoconfigure.web.EasyGisWebAutoConfiguration
